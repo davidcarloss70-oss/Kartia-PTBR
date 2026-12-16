@@ -1,6 +1,7 @@
 from pathlib import Path
 import struct,hashlib
-r=Path(__file__).resolve().parents[1]
+import sys
+r=Path(sys.executable).parent if getattr(sys,'frozen',False) else Path(__file__).resolve().parents[1]
 src=r/'ROM/Kartia - The Word of Fate (USA).bin'
 patch=(r/'Patches/Kartia-PTBR.ppf').read_bytes()
 assert patch[:6]==b'PPF30\x02' and patch[56:60]==bytes(4)

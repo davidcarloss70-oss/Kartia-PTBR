@@ -5,3 +5,9 @@ Edicoes/
 *.zip
 *.chd
 __pycache__/
+Backups/
+*.tmp
+*.log
+*.spec
+build/
+dist/

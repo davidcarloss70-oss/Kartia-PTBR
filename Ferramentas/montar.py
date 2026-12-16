@@ -1,7 +1,8 @@
 from pathlib import Path
 import hashlib, struct, re, shutil, unicodedata
 from PIL import Image, ImageDraw, ImageFont
-r=Path(__file__).resolve().parents[1]
+import sys
+r=Path(sys.executable).parent if getattr(sys,'frozen',False) else Path(__file__).resolve().parents[1]
 src=r/'ROM/Kartia - The Word of Fate (USA).bin'
 sha='e220c330b1497afa1143fb00cd63186e236c784503aca18827395359ed6a8fbc'
 if hashlib.sha256(src.read_bytes()).hexdigest()!=sha: raise ValueError('Disco americano incompatível')
@@ -101,7 +102,26 @@ def fonte(b):
  struct.pack_into('<I',b,0x2e79c,len(payload)+16)
  b[0x2e7a8:p]=payload.ljust(p-0x2e7a8,b'\0')
  assert unpack(b)[0]==bytes(x+16*y for x,y in zip(px[::2],px[1::2]))
+tables={'magias':(307268,101,307472,1017),'unidades':(308492,74,308640,742),'itens':(309384,253,309892,2796)}
+def entries(b,t):
+ a,n,p,size=t
+ offs=struct.unpack_from(f'<{n}H',b,a)
+ assert offs[0]==0 and list(offs)==sorted(offs) and offs[-1]<=size
+ return [b[p+i:p+j].decode('ascii') for i,j in zip(offs,offs[1:])]
+def names(buf):
+ for key,(a,n,p,size) in tables.items():
+  labels=doc('nomes.json')[key]
+  assert len(labels)==n-1
+  blob=bytearray()
+  for i,s in enumerate(labels):
+   assert s.strip(),(key,i)
+   struct.pack_into('<H',buf,a+2*i,len(blob))
+   blob+=encode(s)
+  if len(blob)>size:raise ValueError(f'{key} excede a tabela em {len(blob)-size} bytes')
+  struct.pack_into('<H',buf,a+2*(n-1),len(blob))
+  buf[p:p+size]=blob.ljust(size,b'\0')
 def encode(s):
+ if any(c in codes.values() and c!='@' for c in s):raise ValueError('Símbolo reservado na fonte: '+s)
  return ''.join(codes.get(c,c) for c in s).encode('ascii')
 def render(s,w,h,size,bold=False):
  while size>8:
@@ -179,7 +199,7 @@ def menus(buf,items):
   size=max(end-off,len(v))
   assert off+size<(end//4+1)*4 and not any(buf[end:off+size+1])
   buf[off:off+size]=v.ljust(size,b'\0')
-translations=doc('cenas.json')
+translations={}
 def scenes(buf,file):
  table=list(blocks(bytes(buf)))
  cursors=0
@@ -314,25 +334,30 @@ def edit(i,fn):
   assert fix(bytearray(raw))==raw
   s=bytearray(raw);s[24:24+len(chunk)]=chunk
   changes[pos]=(raw,fix(s))
-edit(0,fonte)
-edit(250,locais);edit(252,abertura)
-for file in (205,204,210,211,212,213):edit(file,lambda b:scenes(b,file))
-edit(208,relatos);edit(401,titulo);edit(102,aviso)
-for key,items in doc('menus.json').items():edit(int(key),lambda b:menus(b,items))
-ppf=bytearray(b'PPF30\x02'+b'Kartia PT-BR - EUA SLUS-00631'.ljust(50)+bytes(4))
-tmp=dest.with_suffix('.tmp')
-shutil.copyfile(src,tmp)
-with tmp.open('r+b') as g:
- for pos,(old,s) in sorted(changes.items()):
-  g.seek(pos);g.write(s)
-  j=0
-  while j<len(s):
-   if s[j]==old[j]:j+=1;continue
-   end=min(j+255,len(s))
-   while s[end-1]==old[end-1]:end-=1
-   ppf+=struct.pack('<QB',pos+j,end-j)+s[j:end]
-   j=end
-tmp.replace(dest)
-dest.with_suffix('.cue').write_text('FILE "Kartia-PTBR.bin" BINARY\n  TRACK 01 MODE2/2352\n    INDEX 01 00:00:00\n',encoding='ascii')
-(patch/'Kartia-PTBR.ppf').write_bytes(ppf)
-print(len(changes),'setores modificados',hashlib.sha256(dest.read_bytes()).hexdigest())
+def build():
+ changes.clear()
+ translations.update(doc('cenas.json'))
+ edit(0,fonte)
+ edit(250,locais);edit(252,abertura)
+ for file in (205,204,210,211,212,213):edit(file,lambda b:scenes(b,file))
+ edit(208,relatos);edit(401,titulo);edit(102,aviso)
+ for key,items in doc('menus.json').items():edit(int(key),lambda b:(menus(b,items),names(b) if int(key)==300 else None))
+ ppf=bytearray(b'PPF30\x02'+b'Kartia PT-BR - EUA SLUS-00631'.ljust(50)+bytes(4))
+ tmp=dest.with_suffix('.tmp')
+ shutil.copyfile(src,tmp)
+ with tmp.open('r+b') as g:
+  for pos,(old,s) in sorted(changes.items()):
+   g.seek(pos);g.write(s)
+   j=0
+   while j<len(s):
+    if s[j]==old[j]:j+=1;continue
+    end=min(j+255,len(s))
+    while s[end-1]==old[end-1]:end-=1
+    ppf+=struct.pack('<QB',pos+j,end-j)+s[j:end]
+    j=end
+ tmp.replace(dest)
+ dest.with_suffix('.cue').write_text('FILE "Kartia-PTBR.bin" BINARY\n  TRACK 01 MODE2/2352\n    INDEX 01 00:00:00\n',encoding='ascii')
+ (patch/'Kartia-PTBR.ppf').write_bytes(ppf)
+ print(len(changes),'setores modificados',hashlib.sha256(dest.read_bytes()).hexdigest())
+
+if __name__=='__main__':build()

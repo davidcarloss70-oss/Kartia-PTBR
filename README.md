@@ -1,4 +1,4 @@
-# Kartia – The Word of Fate | PT-BR · Beta 0.2
+# Kartia – The Word of Fate | PT-BR · Beta 0.3
 
 Tradução de fãs da edição americana de PlayStation **SLUS-00631**. Projeto de [davidcarloss70-oss](https://github.com/davidcarloss70-oss). Tradução inicial assistida por modelo local inglês–português, com adaptação, revisão parcial e programação pelo ChatGPT/Codex.
 
@@ -11,17 +11,30 @@ Tradução de fãs da edição americana de PlayStation **SLUS-00631**. Projeto 
 3. Use uma cópia do CUE que aponte para o BIN modificado. Abra esse CUE no emulador e inicie sem carregar um estado antigo. O aviso “Antes de jogar” e as opções “Iniciar” e “Continuar” identificam esta versão.
 
 - SHA-256 do BIN original `e220c330b1497afa1143fb00cd63186e236c784503aca18827395359ed6a8fbc`
-- SHA-256 do BIN com a beta `dbd17cad2b6b8305f61604fdac3aba52c8bcc652ad237c5a7b503a8c8bfd84fd`
+- SHA-256 do BIN com a beta `56b5dd5db519090d7be43e87c184d424362287d0a1fc2a244ac6c17fb626ab06`
 
 ## Conteúdo e limites
 
 O compilador processa 225 blocos das campanhas de Toxa e Lacryma e 73 de batalhas, tutoriais e arena. São 19.671 entradas contando nomes, repetições, linhas vazias e quebras. Os blocos duplicados do disco são atualizados juntos. A contagem não representa uma porcentagem de conclusão.
 
-Também foram trabalhados 166 trechos narrativos, 245 registros de interface, comandos, objetivos e salvamento, 36 cartões de tempo e lugar, o aviso de som, o menu inicial, o prólogo e a seleção de protagonista.
+A beta 0.3 inclui 166 trechos narrativos, 674 registros de interface, 285 linhas de arquivo de capítulos, 36 locais e cartões de tempo, o aviso de áudio, as opções do título, o prólogo e a escolha do protagonista. O editor soma 22.317 linhas, incluindo as tabelas de 252 itens, 100 magias e 73 unidades. Nomes próprios foram preservados e alguns termos abreviados para caber.
 
-**A revisão está em andamento.** Ainda há inglês em títulos gráficos de capítulos, nomes de itens e magias e partes da interface. Podem ocorrer traduções literais, falas incompletas, problemas de concordância e termos inconsistentes. A fonte reutiliza símbolos para representar 14 letras acentuadas. Outros acentos podem faltar. Conferir os símbolos, as cores e as posições dos ícones nos tutoriais.
+## Editor em português
 
-A abertura e o início das duas rotas foram testados no PCSX ReARMed, até as cenas de Garum e Rimzan. Campanhas completas, batalhas, tutoriais, finais e salvamento ainda precisam de testes. Ao relatar um erro, inclua a rota, o capítulo, o emulador e uma captura.
+Baixe o projeto inteiro em **Code → Download ZIP**, extraia os arquivos e coloque seu BIN original em `ROM/Kartia - The Word of Fate (USA).bin`. No Windows, abra **KartiaTradutor.exe** na raiz. O executável contém Python e as bibliotecas necessárias. A pasta Textos é obrigatória. O [guia do editor](LEIA-ME.txt) explica os atalhos e as cópias de segurança.
+
+- Pesquise por trecho, protagonista ou bloco. A comparação usa o inglês extraído da sua própria imagem.
+- Edite e pressione Enter. O editor indica o espaço disponível, estima a largura das falas e confere variáveis e códigos.
+- Salve com Ctrl+S. A versão anterior dos arquivos modificados fica em Backups.
+- Use **Gerar jogo e patch** para reconstruir a partir do disco original e conferir o PPF.
+
+![Cena de Lacryma](Capturas/11-Lacryma.png) ![Cena de Posha](Capturas/12-Posha.png)
+
+## O que ainda precisa de teste
+
+A revisão automática percorreu os registros editáveis. A revisão de sentido e de contexto foi parcial. Podem restar traduções literais, erros de gênero, abreviações e termos inconsistentes. Há títulos de capítulos em inglês incorporados a gráficos, como *Meeting*, além de possíveis textos fora das tabelas catalogadas. A fonte reutiliza símbolos para 14 letras acentuadas. Confira especialmente variáveis numéricas, ícones, cores e nomes nos menus e no treino.
+
+A abertura e o começo de ambas as rotas foram testados no PCSX ReARMed. A validação técnica inclui leitura dos blocos duplicados, limites de texto, gravação com backup, reconstrução das tabelas de nomes e comparação SHA-256 entre o resultado do patch e o BIN gerado. Campanhas completas, finais, salvamento e todos os cenários de combate ainda não foram verificados. Para relatar um erro, inclua a rota, o capítulo, o emulador e uma captura.
 
 ## Editar e compilar no Windows
 
@@ -29,10 +42,19 @@ Use Python 3.11, Pillow e as fontes Times New Roman do Windows. Coloque o arquiv
 
 ```powershell
 python -m pip install Pillow
+python Ferramentas/testes.py
+python Ferramentas/editor.py
 python Ferramentas/montar.py
 python Ferramentas/verificar.py
 ```
 
 A montagem substitui os arquivos gerados em Edicoes e Patches, recalcula EDC/ECC dos setores alterados e produz o BIN, CUE e PPF. A verificação compara o resultado da aplicação do PPF3 à cópia gerada.
 
-Edite os arquivos UTF-8 de Textos sem mudar a quantidade de linhas de cada bloco. 0000.txt e 0104.txt contêm as duas primeiras cenas. As demais estão em cenas.json, por arquivo e índice de bloco. Preserve os códigos de cor dos tutoriais. menus.json usa deslocamentos fixos. Em locais.txt a barra vertical separa linhas. relatos.json contém os textos de transição. O repositório não inclui o disco do jogo.
+Edite os arquivos UTF-8 de Textos sem mudar a quantidade de linhas de cada bloco. 0000.txt e 0104.txt contêm as duas primeiras cenas. As demais estão em cenas.json, por arquivo e índice de bloco. Preserve os códigos de cor dos tutoriais. menus.json usa deslocamentos fixos. Em locais.txt a barra vertical separa linhas. relatos.json contém os textos de transição. nomes.json contém as três tabelas de nomes. O repositório não inclui o disco do jogo.
+
+Para empacotar o editor novamente no Windows com Python 3.11 e Pillow instalados, execute a partir da raiz do projeto. O executável ficará em dist. Copie-o à raiz antes de usar.
+
+```powershell
+python -m pip install pyinstaller
+python -m PyInstaller --onefile --windowed --noupx --name KartiaTradutor Ferramentas/editor.py
+```
