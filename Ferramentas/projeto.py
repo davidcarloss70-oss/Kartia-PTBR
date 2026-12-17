@@ -81,6 +81,9 @@ class Projeto:
         prologo=ler('prologo.txt')
         for j in range(len(prologo)):
             incluir('Prólogo','Abertura',str(j),'Texto gráfico do prólogo',prologo,j,'prologo.txt',76)
+        mapas=ler('mapas.txt')
+        for j in range(len(mapas)):
+            incluir('Mapas','Toxa' if j<18 else 'Lacryma',str(j%18+1),'Legenda gráfica do mapa',mapas,j,'mapas.txt',36)
         self.base=[row.pt for row in self.rows]
         self.dirty=set()
         self.history=[]
@@ -90,7 +93,7 @@ class Projeto:
         row=self.rows[i]
         if '\n' in s or '\r' in s or any(ord(x)<32 for x in s):raise ValueError('Edite uma linha por vez.')
         if not s.strip() and self.base[i].strip():raise ValueError('Esta linha não pode ficar vazia.')
-        if row.sec!='Prólogo':
+        if row.sec not in ('Prólogo','Mapas'):
             try: m.encode(s.replace('|','\n') if row.sec=='Locais' else s)
             except (ValueError,UnicodeError):
                 raise ValueError('Letra não disponível ou símbolo reservado. Acentos aceitos: '+''.join(m.codes))

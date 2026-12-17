@@ -1,7 +1,7 @@
-KARTIA • Editor de tradução PT-BR 0.3
+KARTIA • Editor de tradução PT-BR 0.4
 Projeto de davidcarloss70-oss
 
-Abra KartiaTradutor.exe na pasta do projeto. Mantenha as pastas Textos e ROM ao lado do programa. A imagem americana deve ter o nome Kartia - The Word of Fate (USA).bin dentro de ROM. A primeira leitura pode levar alguns segundos.
+Abra KartiaTradutor.exe na pasta do projeto. Mantenha as pastas Textos, Ferramentas e ROM ao lado do programa. A imagem americana deve ter o nome Kartia - The Word of Fate (USA).bin dentro de ROM. A primeira leitura pode levar alguns segundos.
 
 1. Escolha a seção ou busque em português ou inglês com Ctrl+F. A busca ignora acentos. As setas abaixo da lista percorrem páginas de 300 linhas.
 2. Clique em uma linha. O painel direito mostra a origem, o texto editável e as falas vizinhas. O prólogo original é uma imagem, portanto não há inglês para comparar ali.
@@ -12,7 +12,7 @@ Abra KartiaTradutor.exe na pasta do projeto. Mantenha as pastas Textos e ROM ao 
 
 Não apague os códigos de cor dos treinos, os sinais @ que representam valores nem as variáveis de formatação. Use | nos locais para mudar de linha. Os bytes livres são compartilhados por bloco. Para aumentar uma frase talvez seja preciso encurtar outra no mesmo bloco. A largura é uma estimativa. Confira o resultado no jogo.
 
-A seção Menus inclui resumos de capítulos no bloco 453. A divisão entre protagonistas usa a ordem das cenas do disco. Algumas cenas são compartilhadas. O editor altera textos, não imagens de capítulos, mapas ou eventos.
+A seção Menus inclui resumos de capítulos no bloco 453. A divisão entre protagonistas usa a ordem das cenas do disco. Algumas cenas são compartilhadas. A seção Mapas permite editar legendas. Os títulos dos vídeos já estão renderizados em Ferramentas/cartelas.dat. Textos/capitulos.txt serve apenas para consulta.
 
 Em caso de erro na montagem, veja Edicoes/montagem.log. Informe capítulo, rota, bloco e linha ao relatar uma falha no GitHub.
 https://github.com/davidcarloss70-oss/Kartia-PTBR

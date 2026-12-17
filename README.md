@@ -1,4 +1,4 @@
-# Kartia – The Word of Fate | PT-BR · Beta 0.3
+# Kartia – The Word of Fate | PT-BR · Beta 0.4
 
 Tradução de fãs da edição americana de PlayStation **SLUS-00631**. Projeto de [davidcarloss70-oss](https://github.com/davidcarloss70-oss). Tradução inicial assistida por modelo local inglês–português, com adaptação, revisão parcial e programação pelo ChatGPT/Codex.
 
@@ -11,17 +11,21 @@ Tradução de fãs da edição americana de PlayStation **SLUS-00631**. Projeto 
 3. Use uma cópia do CUE que aponte para o BIN modificado. Abra esse CUE no emulador e inicie sem carregar um estado antigo. O aviso “Antes de jogar” e as opções “Iniciar” e “Continuar” identificam esta versão.
 
 - SHA-256 do BIN original `e220c330b1497afa1143fb00cd63186e236c784503aca18827395359ed6a8fbc`
-- SHA-256 do BIN com a beta `56b5dd5db519090d7be43e87c184d424362287d0a1fc2a244ac6c17fb626ab06`
+- SHA-256 do BIN com a beta `3942c5b3ffa43035d6d2d8c2ca4d96040765e55410252bdebb7d873332543ca3`
 
 ## Conteúdo e limites
 
 O compilador processa 225 blocos das campanhas de Toxa e Lacryma e 73 de batalhas, tutoriais e arena. São 19.671 entradas contando nomes, repetições, linhas vazias e quebras. Os blocos duplicados do disco são atualizados juntos. A contagem não representa uma porcentagem de conclusão.
 
-A beta 0.3 inclui 166 trechos narrativos, 674 registros de interface, 285 linhas de arquivo de capítulos, 36 locais e cartões de tempo, o aviso de áudio, as opções do título, o prólogo e a escolha do protagonista. O editor soma 22.317 linhas, incluindo as tabelas de 252 itens, 100 magias e 73 unidades. Nomes próprios foram preservados e alguns termos abreviados para caber.
+A beta 0.4 inclui 166 trechos narrativos, 674 registros de interface, 285 linhas de arquivo de capítulos, 36 locais e cartões de tempo, o aviso de áudio, as opções do título, o prólogo e a escolha do protagonista. O editor soma 22.353 linhas, incluindo as tabelas de 252 itens, 100 magias e 73 unidades. Nomes próprios foram preservados e alguns termos abreviados para caber.
+
+A beta 0.4 revisa diálogos e relatos, traduz as 36 legendas dos mapas e apresenta os títulos dos 36 capítulos e a numeração dos episódios em português. Uma faixa cobre o texto original nos vídeos.
+
+![Capítulo 1 de Lacryma](Capturas/13-Encontro.png)
 
 ## Editor em português
 
-Baixe o projeto inteiro em **Code → Download ZIP**, extraia os arquivos e coloque seu BIN original em `ROM/Kartia - The Word of Fate (USA).bin`. No Windows, abra **KartiaTradutor.exe** na raiz. O executável contém Python e as bibliotecas necessárias. A pasta Textos é obrigatória. O [guia do editor](LEIA-ME.txt) explica os atalhos e as cópias de segurança.
+Baixe o projeto inteiro em **Code → Download ZIP**, extraia os arquivos e coloque seu BIN original em `ROM/Kartia - The Word of Fate (USA).bin`. No Windows, abra **KartiaTradutor.exe** na raiz. O executável contém Python e as bibliotecas necessárias. Mantenha as pastas Textos e Ferramentas junto ao editor. O [guia do editor](LEIA-ME.txt) explica os atalhos e as cópias de segurança.
 
 - Pesquise por trecho, protagonista ou bloco. A comparação usa o inglês extraído da sua própria imagem.
 - Edite e pressione Enter. O editor indica o espaço disponível, estima a largura das falas e confere variáveis e códigos.
@@ -32,7 +36,7 @@ Baixe o projeto inteiro em **Code → Download ZIP**, extraia os arquivos e colo
 
 ## O que ainda precisa de teste
 
-A revisão automática percorreu os registros editáveis. A revisão de sentido e de contexto foi parcial. Podem restar traduções literais, erros de gênero, abreviações e termos inconsistentes. Há títulos de capítulos em inglês incorporados a gráficos, como *Meeting*, além de possíveis textos fora das tabelas catalogadas. A fonte reutiliza símbolos para 14 letras acentuadas. Confira especialmente variáveis numéricas, ícones, cores e nomes nos menus e no treino.
+A revisão automática percorreu os registros editáveis. A revisão de sentido e de contexto foi parcial. Podem restar traduções literais, erros de gênero, abreviações e termos inconsistentes. Ainda pode haver textos em inglês fora das tabelas catalogadas. A fonte reutiliza símbolos para 14 letras acentuadas. Confira especialmente variáveis numéricas, ícones, cores e nomes nos menus e no treino.
 
 A abertura e o começo de ambas as rotas foram testados no PCSX ReARMed. A validação técnica inclui leitura dos blocos duplicados, limites de texto, gravação com backup, reconstrução das tabelas de nomes e comparação SHA-256 entre o resultado do patch e o BIN gerado. Campanhas completas, finais, salvamento e todos os cenários de combate ainda não foram verificados. Para relatar um erro, inclua a rota, o capítulo, o emulador e uma captura.
 

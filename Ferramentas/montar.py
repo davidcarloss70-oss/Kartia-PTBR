@@ -334,30 +334,60 @@ def edit(i,fn):
   assert fix(bytearray(raw))==raw
   s=bytearray(raw);s[24:24+len(chunk)]=chunk
   changes[pos]=(raw,fix(s))
+def mapas(buf):
+ from PIL import ImageFilter
+ labels=texto('mapas.txt')
+ if len(labels)!=36:raise ValueError('São necessárias 36 legendas para os mapas')
+ for i,label in enumerate(labels):
+  a=118784*i+114816
+  assert buf[a:a+2] in (b'\xff\xff',b'\0\0')
+  # As duas regiões de 240 x 12 usam a mesma paleta em ordem inversa.
+  font=ImageFont.truetype('C:/Windows/Fonts/timesbd.ttf',14)
+  x,y,x2,y2=font.getbbox(label)
+  im=Image.new('L',(x2-x+2,y2-y))
+  ImageDraw.Draw(im).text((1-x,-y),label,font=font,fill=255)
+  im=im.resize((min(228,im.width),min(11,im.height)),Image.Resampling.LANCZOS)
+  mask=Image.new('L',(240,12))
+  mask.paste(im,((240-im.width)//2,(12-im.height)//2))
+  shadow=mask.filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(0.8))
+  for j,pic in enumerate((mask,shadow)):
+   raw=[15-round(v*14/255) for v in pic.tobytes()]
+   k=a+32+j*1440
+   buf[k:k+1440]=bytes(x+y*16 for x,y in zip(raw[::2],raw[1::2]))
+
+def registros():
+ from cartelas import video
+ for pos,(old,s) in sorted(changes.items()):yield pos,old,s
+ yield from video(r,f,fix)
+
 def build():
  changes.clear()
  translations.update(doc('cenas.json'))
  edit(0,fonte)
  edit(250,locais);edit(252,abertura)
  for file in (205,204,210,211,212,213):edit(file,lambda b:scenes(b,file))
- edit(208,relatos);edit(401,titulo);edit(102,aviso)
+ edit(208,relatos);edit(209,mapas);edit(401,titulo);edit(102,aviso)
  for key,items in doc('menus.json').items():edit(int(key),lambda b:(menus(b,items),names(b) if int(key)==300 else None))
  ppf=bytearray(b'PPF30\x02'+b'Kartia PT-BR - EUA SLUS-00631'.ljust(50)+bytes(4))
  tmp=dest.with_suffix('.tmp')
  shutil.copyfile(src,tmp)
  with tmp.open('r+b') as g:
-  for pos,(old,s) in sorted(changes.items()):
+  total=0
+  for pos,old,s in registros():
+   total+=1
+   if total%10000==0:print(total,'setores processados',flush=True)
    g.seek(pos);g.write(s)
    j=0
    while j<len(s):
     if s[j]==old[j]:j+=1;continue
     end=min(j+255,len(s))
+    if j<56 and old[56:2072]==s[56:2072]:end=56
     while s[end-1]==old[end-1]:end-=1
     ppf+=struct.pack('<QB',pos+j,end-j)+s[j:end]
     j=end
  tmp.replace(dest)
  dest.with_suffix('.cue').write_text('FILE "Kartia-PTBR.bin" BINARY\n  TRACK 01 MODE2/2352\n    INDEX 01 00:00:00\n',encoding='ascii')
  (patch/'Kartia-PTBR.ppf').write_bytes(ppf)
- print(len(changes),'setores modificados',hashlib.sha256(dest.read_bytes()).hexdigest())
+ with dest.open('rb') as check:print(total,'setores modificados',hashlib.file_digest(check,'sha256').hexdigest())
 
 if __name__=='__main__':build()
