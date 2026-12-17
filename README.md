@@ -1,4 +1,4 @@
-# Kartia – The Word of Fate | PT-BR · Beta 0.4
+# Kartia – The Word of Fate | PT-BR · Beta 0.5
 
 Tradução de fãs da edição americana de PlayStation **SLUS-00631**. Projeto de [davidcarloss70-oss](https://github.com/davidcarloss70-oss). Tradução inicial assistida por modelo local inglês–português, com adaptação, revisão parcial e programação pelo ChatGPT/Codex.
 
@@ -11,17 +11,27 @@ Tradução de fãs da edição americana de PlayStation **SLUS-00631**. Projeto 
 3. Use uma cópia do CUE que aponte para o BIN modificado. Abra esse CUE no emulador e inicie sem carregar um estado antigo. O aviso “Antes de jogar” e as opções “Iniciar” e “Continuar” identificam esta versão.
 
 - SHA-256 do BIN original `e220c330b1497afa1143fb00cd63186e236c784503aca18827395359ed6a8fbc`
-- SHA-256 do BIN com a beta `3942c5b3ffa43035d6d2d8c2ca4d96040765e55410252bdebb7d873332543ca3`
+- SHA-256 do BIN com a beta `392c8ebaa0f192985492a466229141a2b8e5415ef590cf8102b2a860e422f6fd`
 
 ## Conteúdo e limites
 
 O compilador processa 225 blocos das campanhas de Toxa e Lacryma e 73 de batalhas, tutoriais e arena. São 19.671 entradas contando nomes, repetições, linhas vazias e quebras. Os blocos duplicados do disco são atualizados juntos. A contagem não representa uma porcentagem de conclusão.
 
-A beta 0.4 inclui 166 trechos narrativos, 674 registros de interface, 285 linhas de arquivo de capítulos, 36 locais e cartões de tempo, o aviso de áudio, as opções do título, o prólogo e a escolha do protagonista. O editor soma 22.353 linhas, incluindo as tabelas de 252 itens, 100 magias e 73 unidades. Nomes próprios foram preservados e alguns termos abreviados para caber.
+A beta 0.5 inclui 166 trechos narrativos, 674 registros de interface, 285 linhas de arquivo de capítulos, 36 locais e cartões de tempo, o aviso de áudio, as opções do título, o prólogo e a escolha do protagonista. O editor soma 22.389 linhas, incluindo as tabelas de 252 itens, 100 magias e 73 unidades. Nomes próprios foram preservados e alguns termos abreviados para caber.
 
 A beta 0.4 revisa diálogos e relatos, traduz as 36 legendas dos mapas e apresenta os títulos dos 36 capítulos e a numeração dos episódios em português. Uma faixa cobre o texto original nos vídeos.
 
 ![Capítulo 1 de Lacryma](Capturas/13-Encontro.png)
+
+## Edição de títulos na beta 0.5
+
+Em **Vídeos**, escolha Toxa ou Lacryma na lista pelo nome da campanha e pelo número do capítulo. Digite o título, confira a prévia, pressione Enter, salve com Ctrl+S e use **Gerar jogo e patch**. O editor ajusta o tamanho da fonte e atualiza as duas partes da animação. A prévia mostra apenas a linha editável. A compressão do vídeo pode suavizar as letras.
+
+São 36 títulos em `Textos/capitulos.txt`. O máximo é de 42 caracteres por linha, sujeito à largura. Use o texto de referência para recuperar o título padrão. Mantenha `Ferramentas/cartelas.dat` junto ao projeto. A numeração dos capítulos e dos episódios continua fixa.
+
+Exemplo de teste no emulador com “A última missão”. O patch distribuído mantém “Encontro”.
+
+![Título de teste no emulador](Capturas/14-Titulo-personalizado.png)
 
 ## Editor em português
 

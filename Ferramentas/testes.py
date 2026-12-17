@@ -5,6 +5,27 @@ import montar as m
 from projeto import Projeto
 
 class Testes(unittest.TestCase):
+    def test_videos(self):
+        from titulos import desenhar, PADRAO
+        p=Projeto()
+        ids=[i for i,x in enumerate(p.rows) if x.sec=='Vídeos']
+        self.assertEqual(len(ids),36)
+        self.assertEqual([p.rows[i].en for i in ids],PADRAO)
+        for i in ids:
+            x=p.rows[i]
+            self.assertEqual(desenhar(x.pt,x.key%18==17).size,(320,40))
+        for val in ('','🚩','M'*42):
+            with self.assertRaises(ValueError):p.avaliar(ids[0],val)
+        p.aplicar(ids[18],'A última missão')
+        self.assertEqual(p.docs['capitulos.txt'][18],'A última missão')
+
+    def test_arquivos_de_video(self):
+        from unittest.mock import patch
+        import cartelas
+        # Verifica os dois nomes de arquivo de cada capítulo no índice do disco.
+        with patch.object(cartelas,'carregar',return_value=([],[])):
+            self.assertEqual(list(cartelas.video(m.r,None,None,m.files,['Teste']*36)),[])
+
     def test_projeto(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Projeto()

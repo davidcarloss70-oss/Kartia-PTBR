@@ -95,7 +95,7 @@ class Editor:
         self.tree.bind('<<TreeviewSelect>>',self.selected)
         self.caption=tk.StringVar()
         ttk.Label(right,textvariable=self.caption,font=('Segoe UI',12,'bold')).pack(anchor='w',pady=4)
-        ttk.Label(right,text='Original em inglês').pack(anchor='w',pady=(9,4))
+        ttk.Label(right,text='Texto de referência (em Vídeos, título padrão em português)').pack(anchor='w',pady=(9,4))
         self.en=tk.Text(right,height=3,width=30,wrap='word',font=('Segoe UI',11),bg='#dee7ef',relief='flat',padx=10,pady=8)
         self.en.pack(fill='x')
         ttk.Label(right,text='Português brasileiro').pack(anchor='w',pady=(12,4))
@@ -188,6 +188,14 @@ class Editor:
             x=self.p.rows[j]
             if x.grupo==self.p.rows[i].grupo:
                 self.preview.insert('end',(s if j==i else x.pt)+'\n','atual' if i==j else '')
+        if self.p.rows[i].sec=='Vídeos':
+            from PIL import ImageTk
+            from titulos import desenhar
+            try:
+                self.amostra=ImageTk.PhotoImage(desenhar(s,self.p.rows[i].key%18==17))
+                self.preview.delete('1.0','end')
+                self.preview.image_create('1.0',image=self.amostra)
+            except ValueError:pass
         self.preview.config(state='disabled')
 
     def update(self,i):
@@ -266,6 +274,10 @@ if __name__=='__main__':
             app.sec.set('Magias');app.refresh();root.update()
             assert len(app.matches)==100
             app.val.set('Teste');assert app.apply()
+            app.undo();assert not app.p.dirty
+            app.sec.set('Vídeos');app.refresh();root.update()
+            assert len(app.matches)==36
+            app.val.set('A última missão');assert app.apply()
             app.undo();assert not app.p.dirty
             root.destroy()
         else:

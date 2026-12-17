@@ -358,7 +358,7 @@ def mapas(buf):
 def registros():
  from cartelas import video
  for pos,(old,s) in sorted(changes.items()):yield pos,old,s
- yield from video(r,f,fix)
+ yield from video(r,f,fix,files)
 
 def build():
  changes.clear()
